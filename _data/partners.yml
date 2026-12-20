@@ -1,0 +1,21 @@
+# Logo strip at the bottom of the Home page.
+# Put logo files in assets/images/partners/ and fill in "logo" and "url".
+# Without a "logo", the short name is shown as text. "height" sets the logo size.
+funding: "The facility is funded by the Engineering and Physical Sciences Research Council (EPSRC), grant EP/V053779/1."
+logos:
+  - name: "QPL"
+    full_name: "Quantum Photonics Laboratory"
+    logo: "/assets/images/partners/qpl.png"
+    height: 5
+    text: "Quantum<br>Photonics<br>Laboratory"   # shown beside the symbol
+    url: "https://www.qpl-hwu.co.uk/"
+  - name: "HWU"
+    full_name: "Heriot-Watt University"
+    logo: "/assets/images/partners/hwu.png"
+    height: 4.5
+    url: "https://www.hw.ac.uk/"
+  - name: "EPSRC"
+    full_name: "Engineering and Physical Sciences Research Council"
+    logo: "/assets/images/partners/epsrc.png"
+    height: 6
+    url: "https://www.ukri.org/councils/epsrc/"

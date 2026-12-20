@@ -1,0 +1,6 @@
+<script>
+  // Turns links made with _includes/email-link.html into working email links
+  document.querySelectorAll('a[data-email]').forEach(function (a) {
+    a.href = 'mailto:' + atob(a.getAttribute('data-email'));
+  });
+</script>

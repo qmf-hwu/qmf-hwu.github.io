@@ -1,0 +1,14 @@
+<div class="partners">
+<div class="partners__inner">
+  <ul>
+    {%- for p in site.data.partners.logos %}
+    <li>
+      {%- if p.url != "" %}<a href="{{ p.url }}">{% endif -%}
+      {%- if p.logo != "" %}<img src="{{ p.logo | relative_url }}" alt="{% unless p.text %}{{ p.full_name }}{% endunless %}" style="height: {{ p.height | default: 5 }}rem">{% if p.text %}<b>{{ p.text }}</b>{% endif %}{% else %}<span>{{ p.name }}</span>{% endif -%}
+      {%- if p.url != "" %}</a>{% endif -%}
+    </li>
+    {%- endfor %}
+  </ul>
+  <p>{{ site.data.partners.funding }}</p>
+</div>
+</div>

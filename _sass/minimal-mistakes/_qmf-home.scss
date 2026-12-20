@@ -1,0 +1,262 @@
+/* ==========================================================================
+   QMF home page: headings on the left, text on the right
+   ========================================================================== */
+
+.home-intro,
+.home-section {
+  @include breakpoint($medium) {
+    display: grid;
+    column-gap: 3rem;
+  }
+}
+
+.home-intro {
+  padding: 1rem 0 3rem;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  h1 {
+    margin: 0 0 0.75em;
+  }
+
+  // The theme's hidden link icon can wrap and leave a gap under the title
+  h1 .header-link {
+    display: none;
+  }
+
+  figure {
+    display: block;
+    margin: 1.5rem 0 0;
+
+    @include breakpoint($medium) {
+      margin: 0;
+    }
+  }
+
+  img {
+    width: 100%;
+    border-radius: 0;
+  }
+}
+
+.page__content .home-section {
+  padding: 2rem 0;
+
+  @include breakpoint($medium) {
+    grid-template-columns: 14rem minmax(0, 42rem);
+
+    > * {
+      grid-column: 2;
+    }
+
+    > h2 {
+      grid-column: 1;
+      grid-row: 1 / span 12;
+    }
+  }
+
+  h2 {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    font-size: $type-size-4;
+    line-height: 1.3;
+  }
+
+  > p {
+    margin: 0 0 1rem;
+  }
+
+  table {
+    display: table;
+    width: 100%;
+    margin: 0 0 1rem;
+    border: 0;
+    font-size: 1em;
+  }
+
+  td {
+    padding: 0.25rem 1rem 0.25rem 0;
+    border: 0;
+    vertical-align: top;
+  }
+}
+
+/* Empty slots for a photo or video, until real ones are added */
+.home-empty {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  padding: 0.75rem;
+  background: $border-color;
+  color: $text-color;
+  font-size: 0.8em;
+
+  &--video {
+    aspect-ratio: 16 / 9;
+    margin-top: 0.5rem;
+  }
+
+  &--form {
+    aspect-ratio: auto;
+    min-height: 20rem;
+  }
+}
+
+/* Microsoft Forms on the Request access page */
+.request-form {
+  display: block;
+  width: 100%;
+  height: 50rem;
+  margin: 0 0 1rem;
+  border: 0;
+}
+
+/* Logo strip at the bottom of the Home page */
+.partners {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  background: mix(#fff, $qmf-turquoise-on-navy, 70%); // light enough for full-colour logos
+
+  &__inner {
+    box-sizing: border-box;
+    max-width: $x-large;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  b {
+    color: #000;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+  }
+
+  span {
+    font-size: $type-size-3;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 1rem 0 0;
+    font-size: 0.8em;
+  }
+
+  + .page__footer {
+    margin-top: 0;
+  }
+}
+
+/* Affiliation and address in the navy footer */
+.page__footer .footer-info {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8em;
+
+  @include breakpoint($medium) {
+    grid-template-columns: minmax(0, 28rem) auto;
+    justify-content: start;
+  }
+
+  p,
+  address {
+    margin: 0;
+    font-style: normal;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* People on the Contact page */
+.page__content .people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+
+  img {
+    display: block;
+    width: 9rem;
+    height: 9rem;
+    margin-bottom: 0.75rem;
+    object-fit: cover;
+    border-radius: 50%; // round crop
+    box-sizing: border-box;
+    border: 4px solid $qmf-red;
+  }
+}
+
+/* Space between the header and a page title, matching the Home page */
+.splash .page__content > h1:first-child {
+  margin: 0;
+  padding: 1rem 0;
+}
+
+/* Full-width coloured rectangles behind each section.
+   Switch on for a page with "classes: banded" at the top of its file. */
+.banded {
+  .page__content .home-section {
+    --band: #fff;
+    padding: 2.5rem 0;
+    background: var(--band);
+    box-shadow: 0 0 0 100vmax var(--band); // stretch the colour to the window edges
+    clip-path: inset(0 -100vmax);
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    // Every other section is coloured. Navy is kept for the header and footer only.
+    &:nth-of-type(odd) {
+      --band: #{mix(#fff, $qmf-turquoise-on-navy, 60%)}; // higher % = lighter
+
+      a {
+        color: inherit; // navy, as turquoise links would not show up here
+      }
+    }
+  }
+
+  .partners,
+  .page__footer {
+    margin-top: 0;
+  }
+}

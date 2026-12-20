@@ -1,0 +1,4 @@
+# General email address, encoded so spam bots cannot read it in the page code.
+# To change it, run this in Terminal and paste the result below:
+#   printf %s 'name@example.com' | base64
+email_code: "cW1mLmh3dUBnbWFpbC5jb20="

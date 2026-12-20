@@ -1,0 +1,111 @@
+/* ==========================================================================
+   QMF skin: colours from Logo/QMF_all_logos_final.pdf
+   ========================================================================== */
+
+/* Brand colours */
+$qmf-navy: #14213d;
+$qmf-turquoise: #0b7f75; // on white
+$qmf-turquoise-on-navy: #19c9b8;
+$qmf-red: #ff5a4f; // on white
+$qmf-red-on-navy: #ff6b5e;
+
+/* Brand font, stored on this site rather than loaded from Google */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/montserrat/montserrat-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/montserrat/montserrat-italic.woff2") format("woff2");
+}
+
+$sans-serif: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
+$caption-font-family: $sans-serif !default;
+
+/* Theme colours */
+$background-color: #fff !default;
+$text-color: $qmf-navy !default;
+$muted-text-color: mix(#fff, $qmf-navy, 25%) !default;
+$border-color: mix(#fff, $qmf-navy, 85%) !default;
+$primary-color: $qmf-turquoise !default;
+$link-color: $qmf-turquoise !default;
+$link-color-hover: $qmf-navy !default;
+$link-color-visited: $qmf-turquoise !default;
+$footer-background-color: $qmf-navy !default;
+$masthead-link-color: #fff !default;
+$masthead-link-color-hover: $qmf-turquoise-on-navy !default;
+$navicon-link-color-hover: mix(#fff, $qmf-navy, 10%) !default;
+
+/* Navy header */
+body .masthead {
+  background-color: $qmf-navy;
+  border-bottom: 4px solid $qmf-red-on-navy;
+
+  .greedy-nav {
+    background: $qmf-navy;
+
+    .visible-links a::before {
+      background: $qmf-red-on-navy;
+    }
+
+    .hidden-links {
+      background: $qmf-navy;
+
+      &::after {
+        border-color: $qmf-navy transparent;
+      }
+    }
+  }
+
+  .greedy-nav__toggle .navicon,
+  .greedy-nav__toggle .navicon::before,
+  .greedy-nav__toggle .navicon::after {
+    background: #fff;
+  }
+
+  .greedy-nav__toggle.close .navicon {
+    background: transparent;
+  }
+
+  .site-logo img {
+    display: block;
+    width: auto;
+    height: 3rem;
+    max-height: none;
+  }
+
+  // The logo already spells out the facility name. Zero width rather than
+  // "display: none", which the menu script would still count as taking up space
+  .greedy-nav a.site-title {
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+}
+
+/* Navy footer */
+body .page__footer,
+body .page__footer .page__footer-follow .social-icons i,
+body .page__footer .page__footer-follow .social-icons .svg-inline--fa {
+  color: #fff;
+}
+
+/* Headings in Montserrat Medium, as on the brand sheet */
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6,
+body .partners span {
+  font-weight: 500;
+}

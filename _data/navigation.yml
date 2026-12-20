@@ -1,0 +1,12 @@
+# Top menu: add one title/url pair per page
+main:
+  - title: "Home"
+    url: /
+  - title: "Equipment"
+    url: /equipment/
+  - title: "Applications"
+    url: /applications/
+  - title: "Request access"
+    url: /request-access/
+  - title: "Contact"
+    url: /contact/

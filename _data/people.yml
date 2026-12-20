@@ -1,0 +1,14 @@
+# People on the Contact page. "photo" is a square crop in assets/images/team/.
+# The originals in assets/images/people/ are not published. Without a photo, only the name shows.
+- name: "Dr Muhammad Junaid Arshad"
+  role: "Experimental Officer"
+  photo: "/assets/images/team/muhammad.jpg"
+- name: "Prof Cristian Bonato"
+  role: "Principal Investigator"
+  photo: "/assets/images/team/cristian.jpg"
+- name: "Prof Brian Gerardot"
+  role: "Principal Investigator"
+  photo: "/assets/images/team/brian.jpg"
+- name: "Dr Samer Kurdi"
+  role: "Principal Investigator"
+  photo: "/assets/images/team/samer.jpg"

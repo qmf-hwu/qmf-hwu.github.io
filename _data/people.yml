@@ -1,5 +1,5 @@
 # People on the Contact page. "photo" is a square crop in assets/images/team/.
-# The originals in assets/images/people/ are not published. Without a photo, only the name shows.
+# Keep original, uncropped photos out of the repository. Without a photo, only the name shows.
 - name: "Dr Muhammad Junaid Arshad"
   role: "Experimental Officer"
   photo: "/assets/images/team/muhammad.jpg"
